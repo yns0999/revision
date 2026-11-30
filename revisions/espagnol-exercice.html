@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice espagnol - La familia</title>
+<style>
+body{font-family:Arial;background:#f1f5f9;color:#172554;margin:0}
+header{background:#5b21b6;color:white;text-align:center;padding:25px}
+main{max-width:800px;margin:auto;padding:15px}
+section{background:white;padding:20px;margin:15px 0;border-radius:12px}
+.question{padding:13px 0;border-bottom:1px solid #ddd}
+input{padding:9px;border:1px solid #bbb;border-radius:6px;max-width:90%;width:190px}
+button{padding:11px 15px;border:0;border-radius:8px;background:#6d28d9;color:white;margin:5px;cursor:pointer;font-weight:bold}
+.secondary{background:#64748b}
+.good{color:green;font-weight:bold}
+.bad{color:red;font-weight:bold}
+#score{font-size:22px;font-weight:bold;margin:15px}
+#correction{display:none;background:#ede9fe;padding:15px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇪🇸 La familia de Miguel</h1>
+<p>Exercice interactif</p>
+</header>
+
+<main>
+<section>
+<p>Complétez les phrases avec le bon mot en espagnol.</p>
+
+<div class="question">1. Elena es <input id="a0"> de Miguel. <span id="f0"></span></div>
+<div class="question">2. <input id="a1"> mayor de Rosa es Abel. <span id="f1"></span></div>
+<div class="question">3. Los hermanos de Imelda son <input id="a2"> de Coco. <span id="f2"></span></div>
+<div class="question">4. <input id="a3"> de Elena es el yerno de Julio. <span id="f3"></span></div>
+<div class="question">5. <input id="a4"> de Miguel son los sobrinos de Ricardo. <span id="f4"></span></div>
+<div class="question">6. Rosa es <input id="a5"> de Imelda y Hector. <span id="f5"></span></div>
+<div class="question">7. Benny es <input id="a6"> gemelo de Manny. <span id="f6"></span></div>
+<div class="question">8. El sobrino de Carmen es <input id="a7"> de Coco. <span id="f7"></span></div>
+<div class="question">9. Victoria y Elena son <input id="a8"> de Coco y Julio. <span id="f8"></span></div>
+<div class="question">10. El padre de Miguel es <input id="a9"> de Carmen. <span id="f9"></span></div>
+<div class="question">11. <input id="a10"> de Franco son Carmen y Luisa. <span id="f10"></span></div>
+<div class="question">12. Rosita es <input id="a11"> de Coco. <span id="f11"></span></div>
+<div class="question">13. <input id="a12"> de Victoria y Elena es el cuñado de Oscar y Felipe. <span id="f12"></span></div>
+<div class="question">14. <input id="a13"> de Miguel se llama Rosa. <span id="f13"></span></div>
+<div class="question">15. <input id="a14"> de Franco son Coco y Julio. <span id="f14"></span></div>
+<div class="question">16. <input id="a15"> de Hector es la suegra de Julio. <span id="f15"></span></div>
+<div class="question">17. Abel, Rosa, Manny y Benny son <input id="a16"> de Miguel. <span id="f16"></span></div>
+<div class="question">18. Gloria es <input id="a17"> de Carmen y Luisa. <span id="f17"></span></div>
+<div class="question">19. La abuela de Miguel es <input id="a18"> de Abel. <span id="f18"></span></div>
+<div class="question">20. Hector es <input id="a19"> de Miguel. <span id="f19"></span></div>
+
+<br>
+<button onclick="verificar()">Vérifier mes réponses</button>
+<button class="secondary" onclick="voirCorrection()">Voir la correction</button>
+<button class="secondary" onclick="recommencer()">Recommencer</button>
+
+<div id="score"></div>
+<div id="correction"></div>
+</section>
+</main>
+
+<script>
+const reponses=[
+"la abuela","el hermano","cuñados","el marido",
+"los hermanos","la bisnieta","el hermano","bisnieto",
+"las hijas","el marido","las hermanas","la bisnieta",
+"el hermano","la hermana","los suegros","la hija",
+"los hermanos","la prima","la tía","el bisabuelo"
+];
+
+function normaliser(texte){
+return texte.toLowerCase().trim()
+.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/[.,!?]/g,"").replace(/\s+/g," ");
+}
+
+function verificar(){
+let points=0;
+reponses.forEach((rep,i)=>{
+let saisie=document.getElementById("a"+i).value;
+let feedback=document.getElementById("f"+i);
+if(normaliser(saisie)===normaliser(rep)){
+points++;
+feedback.textContent="✓";
+feedback.className="good";
+}else{
+feedback.textContent="✗";
+feedback.className="bad";
+}
+});
+document.getElementById("score").textContent="Score : "+points+" / 20";
+document.getElementById("correction").style.display="none";
+}
+
+function voirCorrection(){
+let html="<h3>Correction</h3><ol>";
+reponses.forEach(rep=>html+="<li>"+rep+"</li>");
+html+="</ol>";
+let zone=document.getElementById("correction");
+zone.innerHTML=html;
+zone.style.display="block";
+}
+
+function recommencer(){
+reponses.forEach((rep,i)=>{
+document.getElementById("a"+i).value="";
+document.getElementById("f"+i).textContent="";
+});
+document.getElementById("score").textContent="";
+document.getElementById("correction").style.display="none";
+}
+</script>
+
+</body>
+</html>
