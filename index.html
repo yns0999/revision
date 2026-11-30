@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -59,7 +58,7 @@ header p{margin-top:12px;color:#9ba8c4;font-size:17px}
 
 <div id="site">
 <header>
-<h1>📚 Mon espace de révision</h1>
+<h1 id="greeting">Bonjour</h1>
 <p id="subtitle">Choisis ce que tu veux réviser</p>
 </header>
 <main class="container">
@@ -80,7 +79,6 @@ const USERNAME="yns0999";
 const REPOSITORY="revision";
 const BRANCH="main";
 const SITE_BASE="/revision/";
-const CODE_ACCES="2101";
 const CHECK_INTERVAL=10000;
 
 const SUBJECTS=[
@@ -102,28 +100,46 @@ const error=document.getElementById("error");
 const content=document.getElementById("content");
 const heading=document.getElementById("sectionHeading");
 const subtitle=document.getElementById("subtitle");
+const greeting=document.getElementById("greeting");
 const count=document.getElementById("count");
 const backButton=document.getElementById("backButton");
 const search=document.getElementById("search");
 
 function connexion(){
-if(codeInput.value.trim()===CODE_ACCES){
+const code=codeInput.value.trim();
+
+if(code==="2101"){
+greeting.textContent="Bonjour Yanis";
 login.style.display="none";
 site.style.display="block";
 afficherModes();
-}else{
+}
+else if(code==="0000"){
+greeting.textContent="Bonjour";
+login.style.display="none";
+site.style.display="block";
+afficherModes();
+}
+else{
 error.textContent="❌ Code incorrect.";
 codeInput.value="";
 codeInput.focus();
 }
 }
+
 document.getElementById("loginButton").addEventListener("click",connexion);
 codeInput.addEventListener("keydown",e=>{if(e.key==="Enter")connexion();});
 
 function stopVerification(){
-if(verificationTimer){clearInterval(verificationTimer);verificationTimer=null;}
+if(verificationTimer){
+clearInterval(verificationTimer);
+verificationTimer=null;
 }
-function setCount(n){count.textContent=n+(n>1?" éléments":" élément");}
+}
+
+function setCount(n){
+count.textContent=n+(n>1?" éléments":" élément");
+}
 
 function afficherMessage(emoji,title,description){
 content.innerHTML="";
@@ -171,8 +187,20 @@ heading.textContent="Que souhaitez-vous faire ?";
 subtitle.textContent="Choisis une catégorie";
 content.innerHTML="";
 content.append(
-creerCarte({icon:"📖",title:"Fiches",description:"Retrouver tes cours et tes fiches de révision.",buttonText:"Voir les fiches →",onClick:()=>afficherMatieres("fiches")}),
-creerCarte({icon:"✏️",title:"Exercices",description:"T'entraîner avec les exercices des matières.",buttonText:"Voir les exercices →",onClick:()=>afficherMatieres("exercices")})
+creerCarte({
+icon:"📖",
+title:"Fiches",
+description:"Retrouver tes cours et tes fiches de révision.",
+buttonText:"Voir les fiches →",
+onClick:()=>afficherMatieres("fiches")
+}),
+creerCarte({
+icon:"✏️",
+title:"Exercices",
+description:"T'entraîner avec les exercices des matières.",
+buttonText:"Voir les exercices →",
+onClick:()=>afficherMatieres("exercices")
+})
 );
 setCount(2);
 }
@@ -189,6 +217,7 @@ search.value="";
 heading.textContent=mode==="fiches"?"Mes fiches":"Mes exercices";
 subtitle.textContent="Choisis une matière";
 content.innerHTML="";
+
 SUBJECTS.forEach(subject=>{
 content.appendChild(creerCarte({
 icon:subject.icon,
@@ -198,6 +227,7 @@ buttonText:"Ouvrir →",
 onClick:()=>chargerMatiere(subject)
 }));
 });
+
 setCount(SUBJECTS.length);
 }
 
@@ -211,24 +241,37 @@ backButton.onclick=()=>afficherMatieres(currentMode);
 search.classList.remove("hidden");
 search.value="";
 afficherMessage("⏳","Chargement...","Récupération des fichiers depuis GitHub.");
+
 const folder=`${currentMode}/${subject.id}`;
 const apiURL=`https://api.github.com/repos/${USERNAME}/${REPOSITORY}/contents/${folder}?ref=${BRANCH}`;
+
 try{
 const response=await fetch(apiURL,{cache:"no-store"});
 if(!response.ok)throw new Error("GitHub API : "+response.status);
+
 const files=await response.json();
-currentFiles=files.filter(file=>file.type==="file"&&file.name.toLowerCase().endsWith(".html")).sort((a,b)=>a.name.localeCompare(b.name));
+
+currentFiles=files.filter(file=>
+file.type==="file"&&file.name.toLowerCase().endsWith(".html")
+).sort((a,b)=>a.name.localeCompare(b.name));
+
 if(currentFiles.length===0){
 afficherMessage("📂","Aucun fichier pour le moment","Ajoute tes fichiers HTML dans le dossier "+folder+".");
 return;
 }
+
 await verifierFichiers();
 afficherFichiers();
+
 verificationTimer=setInterval(async()=>{
-if(!currentFiles.some(file=>!file.publie)){stopVerification();return;}
+if(!currentFiles.some(file=>!file.publie)){
+stopVerification();
+return;
+}
 await verifierFichiers();
 afficherFichiers();
 },CHECK_INTERVAL);
+
 }catch(err){
 console.error(err);
 afficherMessage("⚠️","Impossible de charger les fichiers","Vérifie que le dossier "+folder+" existe dans ton dépôt GitHub.");
@@ -255,24 +298,34 @@ return filename.replace(/\.html$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,lett
 
 function afficherFichiers(){
 const query=search.value.toLowerCase().trim();
-const filtered=currentFiles.filter(file=>nomLisible(file.name).toLowerCase().includes(query));
+const filtered=currentFiles.filter(file=>
+nomLisible(file.name).toLowerCase().includes(query)
+);
+
 content.innerHTML="";
 setCount(filtered.length);
+
 if(filtered.length===0){
 afficherMessage("🔎","Aucun résultat","Essaie avec un autre mot.");
 return;
 }
+
 filtered.forEach(file=>{
 const card=document.createElement("article");
 card.className="card";
+
 const icon=document.createElement("div");
 icon.className="icon";
 icon.textContent="📄";
+
 const h=document.createElement("h3");
 h.textContent=nomLisible(file.name);
+
 const p=document.createElement("p");
 p.textContent=file.publie?"Fichier disponible":"Publication GitHub Pages en cours...";
+
 card.append(icon,h,p);
+
 if(file.publie){
 const link=document.createElement("a");
 link.className="action";
@@ -285,9 +338,11 @@ pending.className="pending";
 pending.textContent="⏳ Publication en cours...";
 card.appendChild(pending);
 }
+
 content.appendChild(card);
 });
 }
+
 search.addEventListener("input",afficherFichiers);
 </script>
 </body>
