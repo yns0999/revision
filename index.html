@@ -1,1167 +1,294 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>📚 Mes révisions</title>
-
+<title>Mes révisions</title>
 <style>
-
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;font-family:Arial,sans-serif;color:white;
+background:radial-gradient(circle at 20% 0%,#263b72,transparent 35%),radial-gradient(circle at 90% 100%,#3b1f65,transparent 35%),#080d18;
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-
-    background:
-        radial-gradient(
-            circle at 20% 0%,
-            #263b72 0%,
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 90% 100%,
-            #3b1f65 0%,
-            transparent 35%
-        ),
-        #080d18;
-
-    color: white;
-}
-
-
-/* ================================
-   CONNEXION
-================================ */
-
-#login {
-    position: fixed;
-    inset: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-
-    background: #080d18;
-
-    z-index: 9999;
-}
-
-.login-box {
-    width: min(420px, 100%);
-
-    padding: 40px 30px;
-
-    text-align: center;
-
-    background:
-        linear-gradient(
-            145deg,
-            #141d31,
-            #0d1423
-        );
-
-    border: 1px solid #293650;
-
-    border-radius: 22px;
-
-    box-shadow:
-        0 25px 70px rgba(0,0,0,.5);
-}
-
-.login-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.login-box h1 {
-    margin: 0 0 10px;
-    font-size: 30px;
-}
-
-.login-box p {
-    color: #8d9ab4;
-    margin-bottom: 25px;
-}
-
-#codeInput {
-    width: 100%;
-
-    padding: 15px;
-
-    border-radius: 12px;
-
-    border: 1px solid #34415d;
-
-    background: #0b1220;
-
-    color: white;
-
-    font-size: 18px;
-
-    text-align: center;
-
-    outline: none;
-}
-
-#codeInput:focus {
-    border-color: #667eea;
-
-    box-shadow:
-        0 0 0 3px rgba(102,126,234,.15);
-}
-
-#loginButton {
-    width: 100%;
-
-    margin-top: 15px;
-
-    padding: 14px;
-
-    border: none;
-
-    border-radius: 12px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #667eea,
-            #764ba2
-        );
-
-    color: white;
-
-    font-size: 16px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-#loginButton:hover {
-    opacity: .9;
-}
-
-#error {
-    min-height: 22px;
-
-    margin-top: 15px;
-
-    color: #ff6b6b;
-
-    font-size: 14px;
-}
-
-
-/* ================================
-   SITE
-================================ */
-
-#site {
-    display: none;
-}
-
-header {
-    padding: 55px 20px 35px;
-    text-align: center;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 42px;
-    font-weight: 800;
-}
-
-header p {
-    margin-top: 12px;
-
-    color: #9ba8c4;
-
-    font-size: 17px;
-}
-
-.container {
-    width: min(1100px, 92%);
-
-    margin: auto;
-
-    padding-bottom: 70px;
-}
-
-
-/* ================================
-   RECHERCHE
-================================ */
-
-#search {
-    width: 100%;
-
-    padding: 17px 20px;
-
-    margin-bottom: 30px;
-
-    border-radius: 14px;
-
-    border: 1px solid #26324a;
-
-    outline: none;
-
-    background: #101827;
-
-    color: white;
-
-    font-size: 16px;
-}
-
-#search::placeholder {
-    color: #68748d;
-}
-
-#search:focus {
-    border-color: #667eea;
-
-    box-shadow:
-        0 0 0 3px rgba(102,126,234,.15);
-}
-
-
-/* ================================
-   TITRE
-================================ */
-
-.section-title {
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    margin-bottom: 18px;
-}
-
-.section-title h2 {
-    margin: 0;
-
-    font-size: 22px;
-}
-
-#count {
-    color: #75819b;
-
-    font-size: 14px;
-}
-
-
-/* ================================
-   CARTES
-================================ */
-
-#revisions {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fill,
-            minmax(260px, 1fr)
-        );
-
-    gap: 18px;
-}
-
-.card {
-    padding: 24px;
-
-    border-radius: 18px;
-
-    border: 1px solid #26324a;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(25,35,55,.96),
-            rgba(13,20,34,.96)
-        );
-
-    box-shadow:
-        0 12px 35px rgba(0,0,0,.25);
-
-    transition:
-        transform .2s,
-        border-color .2s,
-        box-shadow .2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-
-    border-color: #6576d8;
-
-    box-shadow:
-        0 18px 45px rgba(0,0,0,.4);
-}
-
-.icon {
-    width: 55px;
-    height: 55px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #667eea,
-            #764ba2
-        );
-
-    font-size: 28px;
-
-    margin-bottom: 18px;
-}
-
-.card h3 {
-    margin: 0;
-
-    font-size: 21px;
-}
-
-.card p {
-    margin: 8px 0 22px;
-
-    color: #8e9ab3;
-
-    font-size: 14px;
-}
-
-
-/* ================================
-   BOUTONS
-================================ */
-
-.start {
-    display: block;
-
-    text-align: center;
-
-    padding: 12px;
-
-    border-radius: 11px;
-
-    background: #5d6ee8;
-
-    color: white;
-
-    text-decoration: none;
-
-    font-weight: bold;
-
-    transition: .2s;
-}
-
-.start:hover {
-    background: #7180f0;
-}
-
-
-/* ================================
-   PUBLICATION EN COURS
-================================ */
-
-.pending {
-    display: block;
-
-    text-align: center;
-
-    padding: 12px;
-
-    border-radius: 11px;
-
-    background: #3a4050;
-
-    color: #cbd1df;
-
-    font-weight: bold;
-
-    cursor: default;
-}
-
-.pending-icon {
-    display: inline-block;
-
-    animation: spin 1.2s linear infinite;
-}
-
-@keyframes spin {
-
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-
-}
-
-
-/* ================================
-   MESSAGES
-================================ */
-
-.loading,
-.empty {
-
-    grid-column: 1 / -1;
-
-    padding: 60px 20px;
-
-    text-align: center;
-
-    color: #7e8ba5;
-}
-
-.empty {
-
-    border: 1px dashed #303c55;
-
-    border-radius: 18px;
-}
-
-.empty-icon {
-
-    font-size: 45px;
-
-    margin-bottom: 15px;
-}
-
-
-/* ================================
-   MOBILE
-================================ */
-
-@media (max-width: 600px) {
-
-    header {
-        padding-top: 35px;
-    }
-
-    header h1 {
-        font-size: 31px;
-    }
-
-    #revisions {
-        grid-template-columns: 1fr;
-    }
-
-}
-
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#080d18;z-index:9999}
+.login-box{width:min(420px,100%);padding:40px 30px;text-align:center;background:linear-gradient(145deg,#141d31,#0d1423);border:1px solid #293650;border-radius:22px;box-shadow:0 25px 70px #0008}
+.login-icon{font-size:55px;margin-bottom:15px}
+.login-box h1{margin:0 0 10px;font-size:30px}
+.login-box p{color:#8d9ab4;margin-bottom:25px}
+#codeInput{width:100%;padding:15px;border-radius:12px;border:1px solid #34415d;background:#0b1220;color:white;font-size:18px;text-align:center;outline:none}
+#loginButton,.action{width:100%;margin-top:15px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:16px;font-weight:bold;cursor:pointer}
+#error{min-height:22px;margin-top:15px;color:#ff6b6b;font-size:14px}
+#site{display:none}
+header{padding:48px 20px 30px;text-align:center}
+header h1{margin:0;font-size:40px}
+header p{margin-top:12px;color:#9ba8c4;font-size:17px}
+.container{width:min(1100px,92%);margin:auto;padding-bottom:70px}
+.toolbar{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.back{padding:11px 16px;border:1px solid #34415d;border-radius:10px;background:#141d31;color:white;font-weight:bold;cursor:pointer}
+#search{flex:1;min-width:190px;padding:15px 18px;border-radius:12px;border:1px solid #26324a;background:#101827;color:white;font-size:16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.section-title h2{margin:0;font-size:22px}
+#count{color:#75819b;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{padding:24px;border-radius:18px;border:1px solid #26324a;background:linear-gradient(145deg,#192337f5,#0d1423f5);box-shadow:0 12px 35px #0004;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#6576d8}
+.icon{width:55px;height:55px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(135deg,#667eea,#764ba2);font-size:28px;margin-bottom:18px}
+.card h3{margin:0;font-size:21px}
+.card p{margin:8px 0 20px;color:#8e9ab3;font-size:14px}
+.action{display:block;text-align:center;text-decoration:none;background:#5d6ee8}
+.pending{display:block;text-align:center;padding:12px;border-radius:11px;background:#3a4050;color:#cbd1df;font-weight:bold}
+.message{grid-column:1/-1;padding:45px 20px;text-align:center;color:#8e9ab3;border:1px dashed #303c55;border-radius:18px}
+.message .big{font-size:42px}
+.hidden{display:none!important}
+@media(max-width:600px){header{padding-top:35px}header h1{font-size:30px}.grid{grid-template-columns:1fr}}
 </style>
-
 </head>
-
-
 <body>
 
-
-<!-- ================================
-     CONNEXION
-================================ -->
-
 <div id="login">
-
-    <div class="login-box">
-
-        <div class="login-icon">
-            🔐
-        </div>
-
-        <h1>
-            Mes révisions
-        </h1>
-
-        <p>
-            Entre le code pour accéder aux révisions.
-        </p>
-
-        <input
-            type="password"
-            id="codeInput"
-            placeholder="Code d'accès"
-            autocomplete="off"
-        >
-
-        <button id="loginButton">
-            🔓 Accéder aux révisions
-        </button>
-
-        <div id="error"></div>
-
-    </div>
-
+<div class="login-box">
+<div class="login-icon">🔐</div>
+<h1>Mes révisions</h1>
+<p>Entre le code pour accéder aux révisions.</p>
+<input type="password" id="codeInput" placeholder="Code d'accès" autocomplete="off">
+<button id="loginButton">🔓 Accéder aux révisions</button>
+<div id="error"></div>
 </div>
-
-
-<!-- ================================
-     SITE
-================================ -->
+</div>
 
 <div id="site">
-
-    <header>
-
-        <h1>
-            📚 Mon espace de révision
-        </h1>
-
-        <p>
-            Choisis ce que tu veux réviser
-        </p>
-
-    </header>
-
-
-    <div class="container">
-
-        <input
-            type="text"
-            id="search"
-            placeholder="🔎 Rechercher une révision..."
-        >
-
-
-        <div class="section-title">
-
-            <h2>
-                Mes révisions
-            </h2>
-
-            <span id="count"></span>
-
-        </div>
-
-
-        <div id="revisions">
-
-            <div class="loading">
-                Chargement des révisions...
-            </div>
-
-        </div>
-
-    </div>
-
+<header>
+<h1>📚 Mon espace de révision</h1>
+<p id="subtitle">Choisis ce que tu veux réviser</p>
+</header>
+<main class="container">
+<div class="toolbar">
+<button id="backButton" class="back hidden">← Retour</button>
+<input type="search" id="search" class="hidden" placeholder="🔎 Rechercher un fichier...">
+</div>
+<div class="section-title">
+<h2 id="sectionHeading">Mon espace</h2>
+<span id="count"></span>
+</div>
+<div id="content" class="grid"></div>
+</main>
 </div>
 
-
 <script>
+const USERNAME="yns0999";
+const REPOSITORY="revision";
+const BRANCH="main";
+const SITE_BASE="/revision/";
+const CODE_ACCES="2101";
+const CHECK_INTERVAL=10000;
 
+const SUBJECTS=[
+{id:"francais",name:"Français",icon:"📚"},
+{id:"mathematiques",name:"Mathématiques",icon:"🔢"},
+{id:"espagnol",name:"Espagnol",icon:"🇪🇸"},
+{id:"anglais",name:"Anglais",icon:"🇬🇧"}
+];
 
-/* ================================
-   CONFIGURATION
-================================ */
+let currentMode=null;
+let currentSubject=null;
+let currentFiles=[];
+let verificationTimer=null;
 
-const USERNAME = "yns0999";
+const login=document.getElementById("login");
+const site=document.getElementById("site");
+const codeInput=document.getElementById("codeInput");
+const error=document.getElementById("error");
+const content=document.getElementById("content");
+const heading=document.getElementById("sectionHeading");
+const subtitle=document.getElementById("subtitle");
+const count=document.getElementById("count");
+const backButton=document.getElementById("backButton");
+const search=document.getElementById("search");
 
-const REPOSITORY = "revision";
+function connexion(){
+if(codeInput.value.trim()===CODE_ACCES){
+login.style.display="none";
+site.style.display="block";
+afficherModes();
+}else{
+error.textContent="❌ Code incorrect.";
+codeInput.value="";
+codeInput.focus();
+}
+}
+document.getElementById("loginButton").addEventListener("click",connexion);
+codeInput.addEventListener("keydown",e=>{if(e.key==="Enter")connexion();});
 
-const BRANCH = "main";
+function stopVerification(){
+if(verificationTimer){clearInterval(verificationTimer);verificationTimer=null;}
+}
+function setCount(n){count.textContent=n+(n>1?" éléments":" élément");}
 
-const FOLDER = "revisions";
-
-const SITE_BASE = "/revision/";
-
-const CODE_ACCES = "2101";
-
-
-/*
-   Fréquence à laquelle on vérifie
-   si un fichier est devenu disponible.
-*/
-
-const CHECK_INTERVAL = 10000;
-
-
-/* ================================
-   VARIABLES
-================================ */
-
-let revisions = [];
-
-let intervalVerification = null;
-
-
-/* ================================
-   CONNEXION
-================================ */
-
-const codeInput =
-    document.getElementById("codeInput");
-
-const loginButton =
-    document.getElementById("loginButton");
-
-const error =
-    document.getElementById("error");
-
-
-function connexion() {
-
-    const code =
-        codeInput.value.trim();
-
-
-    if (code === CODE_ACCES) {
-
-        document.getElementById("login").style.display =
-            "none";
-
-        document.getElementById("site").style.display =
-            "block";
-
-        loadRevisions();
-
-    }
-
-    else {
-
-        error.textContent =
-            "❌ Code incorrect.";
-
-        codeInput.value = "";
-
-        codeInput.focus();
-
-    }
-
+function afficherMessage(emoji,title,description){
+content.innerHTML="";
+const box=document.createElement("div");
+box.className="message";
+const big=document.createElement("div");
+big.className="big";
+big.textContent=emoji;
+const h=document.createElement("h3");
+h.textContent=title;
+const p=document.createElement("p");
+p.textContent=description;
+box.append(big,h,p);
+content.appendChild(box);
+setCount(0);
 }
 
+function creerCarte({icon,title,description,buttonText,onClick}){
+const card=document.createElement("article");
+card.className="card";
+const ico=document.createElement("div");
+ico.className="icon";
+ico.textContent=icon;
+const h=document.createElement("h3");
+h.textContent=title;
+const p=document.createElement("p");
+p.textContent=description;
+const button=document.createElement("button");
+button.className="action";
+button.textContent=buttonText;
+button.addEventListener("click",onClick);
+card.append(ico,h,p,button);
+return card;
+}
 
-loginButton.addEventListener(
-    "click",
-    connexion
+function afficherModes(){
+stopVerification();
+currentMode=null;
+currentSubject=null;
+currentFiles=[];
+backButton.classList.add("hidden");
+search.classList.add("hidden");
+search.value="";
+heading.textContent="Que souhaitez-vous faire ?";
+subtitle.textContent="Choisis une catégorie";
+content.innerHTML="";
+content.append(
+creerCarte({icon:"📖",title:"Fiches",description:"Retrouver tes cours et tes fiches de révision.",buttonText:"Voir les fiches →",onClick:()=>afficherMatieres("fiches")}),
+creerCarte({icon:"✏️",title:"Exercices",description:"T'entraîner avec les exercices des matières.",buttonText:"Voir les exercices →",onClick:()=>afficherMatieres("exercices")})
 );
-
-
-codeInput.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Enter") {
-
-            connexion();
-
-        }
-
-    }
-);
-
-
-/* ================================
-   CHARGER LES FICHIERS
-================================ */
-
-async function loadRevisions() {
-
-    const container =
-        document.getElementById("revisions");
-
-
-    try {
-
-        const apiURL =
-            "https://api.github.com/repos/" +
-            USERNAME +
-            "/" +
-            REPOSITORY +
-            "/contents/" +
-            FOLDER +
-            "?ref=" +
-            BRANCH;
-
-
-        const response =
-            await fetch(apiURL);
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                "Impossible de récupérer les fichiers."
-            );
-
-        }
-
-
-        const files =
-            await response.json();
-
-
-        revisions =
-            files
-                .filter(function(file) {
-
-                    return (
-                        file.type === "file" &&
-                        file.name
-                            .toLowerCase()
-                            .endsWith(".html")
-                    );
-
-                })
-                .sort(function(a, b) {
-
-                    return a.name.localeCompare(
-                        b.name
-                    );
-
-                });
-
-
-        await verifierTousLesFichiers();
-
-
-        afficher(revisions);
-
-
-        /*
-           On continue à vérifier périodiquement
-           les fichiers qui sont encore en attente.
-        */
-
-        demarrerVerification();
-
-    }
-
-    catch (err) {
-
-        console.error(err);
-
-
-        container.innerHTML = `
-
-            <div class="empty">
-
-                <div class="empty-icon">
-                    ⚠️
-                </div>
-
-                <h3>
-                    Impossible de charger les révisions
-                </h3>
-
-                <p>
-                    Vérifie que tes fichiers sont bien
-                    dans le dossier
-                    <strong>revisions</strong>.
-                </p>
-
-            </div>
-
-        `;
-
-    }
-
+setCount(2);
 }
 
-
-/* ================================
-   TESTER SI UN FICHIER EST PUBLIÉ
-================================ */
-
-async function fichierEstPublie(file) {
-
-    const url =
-        SITE_BASE +
-        "revisions/" +
-        encodeURIComponent(file.name);
-
-
-    try {
-
-        const response =
-            await fetch(
-                url,
-                {
-                    method: "HEAD",
-                    cache: "no-store"
-                }
-            );
-
-
-        return response.ok;
-
-    }
-
-    catch {
-
-        return false;
-
-    }
-
+function afficherMatieres(mode){
+stopVerification();
+currentMode=mode;
+currentSubject=null;
+currentFiles=[];
+backButton.classList.remove("hidden");
+backButton.onclick=afficherModes;
+search.classList.add("hidden");
+search.value="";
+heading.textContent=mode==="fiches"?"Mes fiches":"Mes exercices";
+subtitle.textContent="Choisis une matière";
+content.innerHTML="";
+SUBJECTS.forEach(subject=>{
+content.appendChild(creerCarte({
+icon:subject.icon,
+title:subject.name,
+description:"Consulter les fichiers de cette matière.",
+buttonText:"Ouvrir →",
+onClick:()=>chargerMatiere(subject)
+}));
+});
+setCount(SUBJECTS.length);
 }
 
-
-/* ================================
-   VÉRIFIER TOUS LES FICHIERS
-================================ */
-
-async function verifierTousLesFichiers() {
-
-    await Promise.all(
-
-        revisions.map(
-            async function(file) {
-
-                file.publie =
-                    await fichierEstPublie(file);
-
-            }
-        )
-
-    );
-
+async function chargerMatiere(subject){
+stopVerification();
+currentSubject=subject;
+currentFiles=[];
+heading.textContent=subject.name;
+subtitle.textContent=currentMode==="fiches"?"Fiches disponibles":"Exercices disponibles";
+backButton.onclick=()=>afficherMatieres(currentMode);
+search.classList.remove("hidden");
+search.value="";
+afficherMessage("⏳","Chargement...","Récupération des fichiers depuis GitHub.");
+const folder=`${currentMode}/${subject.id}`;
+const apiURL=`https://api.github.com/repos/${USERNAME}/${REPOSITORY}/contents/${folder}?ref=${BRANCH}`;
+try{
+const response=await fetch(apiURL,{cache:"no-store"});
+if(!response.ok)throw new Error("GitHub API : "+response.status);
+const files=await response.json();
+currentFiles=files.filter(file=>file.type==="file"&&file.name.toLowerCase().endsWith(".html")).sort((a,b)=>a.name.localeCompare(b.name));
+if(currentFiles.length===0){
+afficherMessage("📂","Aucun fichier pour le moment","Ajoute tes fichiers HTML dans le dossier "+folder+".");
+return;
+}
+await verifierFichiers();
+afficherFichiers();
+verificationTimer=setInterval(async()=>{
+if(!currentFiles.some(file=>!file.publie)){stopVerification();return;}
+await verifierFichiers();
+afficherFichiers();
+},CHECK_INTERVAL);
+}catch(err){
+console.error(err);
+afficherMessage("⚠️","Impossible de charger les fichiers","Vérifie que le dossier "+folder+" existe dans ton dépôt GitHub.");
+}
 }
 
-
-/* ================================
-   VÉRIFICATION AUTOMATIQUE
-================================ */
-
-function demarrerVerification() {
-
-    if (intervalVerification) {
-
-        clearInterval(
-            intervalVerification
-        );
-
-    }
-
-
-    intervalVerification =
-        setInterval(
-            async function() {
-
-                const enAttente =
-                    revisions.some(
-                        function(file) {
-
-                            return !file.publie;
-
-                        }
-                    );
-
-
-                /*
-                   S'il n'y a plus aucun fichier
-                   en attente, inutile de continuer.
-                */
-
-                if (!enAttente) {
-
-                    clearInterval(
-                        intervalVerification
-                    );
-
-                    return;
-
-                }
-
-
-                await verifierTousLesFichiers();
-
-                afficher(revisions);
-
-            },
-            CHECK_INTERVAL
-        );
-
+async function verifierFichiers(){
+await Promise.all(currentFiles.map(async file=>{
+const url=SITE_BASE+currentMode+"/"+currentSubject.id+"/"+encodeURIComponent(file.name);
+try{
+const response=await fetch(url,{method:"HEAD",cache:"no-store"});
+file.publie=response.ok;
+file.url=url;
+}catch{
+file.publie=false;
+file.url=url;
+}
+}));
 }
 
-
-/* ================================
-   AFFICHER LES CARTES
-================================ */
-
-function afficher(files) {
-
-    const container =
-        document.getElementById("revisions");
-
-    const count =
-        document.getElementById("count");
-
-
-    container.innerHTML = "";
-
-
-    count.textContent =
-        files.length +
-        (
-            files.length > 1
-                ? " révisions"
-                : " révision"
-        );
-
-
-    if (files.length === 0) {
-
-        container.innerHTML = `
-
-            <div class="empty">
-
-                <div class="empty-icon">
-                    📂
-                </div>
-
-                <h3>
-                    Aucune révision
-                </h3>
-
-                <p>
-                    Ajoute tes fichiers HTML dans
-                    <strong>revisions</strong>.
-                </p>
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    files.forEach(function(file) {
-
-
-        /* ==========================
-           NOM
-        ========================== */
-
-        let nom =
-            file.name
-                .replace(/\.html$/i, "")
-                .replace(/[-_]/g, " ")
-                .replace(
-                    /\b\w/g,
-                    function(lettre) {
-
-                        return lettre.toUpperCase();
-
-                    }
-                );
-
-
-        /* ==========================
-           ICÔNE
-        ========================== */
-
-        let icon = "📖";
-
-        const lower =
-            file.name.toLowerCase();
-
-
-        if (lower.includes("anglais")) {
-
-            icon = "🇬🇧";
-
-        }
-
-        else if (lower.includes("espagnol")) {
-
-            icon = "🇪🇸";
-
-        }
-
-        else if (lower.includes("allemand")) {
-
-            icon = "🇩🇪";
-
-        }
-
-        else if (lower.includes("math")) {
-
-            icon = "🔢";
-
-        }
-
-        else if (lower.includes("histoire")) {
-
-            icon = "📚";
-
-        }
-
-        else if (lower.includes("svt")) {
-
-            icon = "🧬";
-
-        }
-
-        else if (lower.includes("physique")) {
-
-            icon = "⚛️";
-
-        }
-
-        else if (lower.includes("chimie")) {
-
-            icon = "🧪";
-
-        }
-
-
-        /* ==========================
-           CARTE
-        ========================== */
-
-        const card =
-            document.createElement("div");
-
-
-        card.className = "card";
-
-
-        const link =
-            SITE_BASE +
-            "revisions/" +
-            encodeURIComponent(file.name);
-
-
-        if (file.publie) {
-
-            card.innerHTML = `
-
-                <div class="icon">
-                    ${icon}
-                </div>
-
-                <h3>
-                    ${escapeHTML(nom)}
-                </h3>
-
-                <p>
-                    Révision disponible
-                </p>
-
-                <a
-                    class="start"
-                    href="${link}"
-                >
-                    Commencer →
-                </a>
-
-            `;
-
-        }
-
-        else {
-
-            card.innerHTML = `
-
-                <div class="icon">
-                    ${icon}
-                </div>
-
-                <h3>
-                    ${escapeHTML(nom)}
-                </h3>
-
-                <p>
-                    ⏳ GitHub Pages est en train
-                    de publier cette révision.
-                </p>
-
-                <span class="pending">
-
-                    <span class="pending-icon">
-                        ⟳
-                    </span>
-
-                    Publication en cours...
-
-                </span>
-
-            `;
-
-        }
-
-
-        container.appendChild(card);
-
-    });
-
+function nomLisible(filename){
+return filename.replace(/\.html$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,letter=>letter.toUpperCase());
 }
 
-
-/* ================================
-   RECHERCHE
-================================ */
-
-document
-    .getElementById("search")
-    .addEventListener(
-        "input",
-        function() {
-
-            const recherche =
-                this.value
-                    .toLowerCase()
-                    .trim();
-
-
-            const resultats =
-                revisions.filter(
-                    function(file) {
-
-                        return file.name
-                            .toLowerCase()
-                            .includes(
-                                recherche
-                            );
-
-                    }
-                );
-
-
-            afficher(resultats);
-
-        }
-    );
-
-
-/* ================================
-   PROTECTION HTML
-================================ */
-
-function escapeHTML(text) {
-
-    const div =
-        document.createElement("div");
-
-    div.textContent =
-        text;
-
-    return div.innerHTML;
-
+function afficherFichiers(){
+const query=search.value.toLowerCase().trim();
+const filtered=currentFiles.filter(file=>nomLisible(file.name).toLowerCase().includes(query));
+content.innerHTML="";
+setCount(filtered.length);
+if(filtered.length===0){
+afficherMessage("🔎","Aucun résultat","Essaie avec un autre mot.");
+return;
 }
-
+filtered.forEach(file=>{
+const card=document.createElement("article");
+card.className="card";
+const icon=document.createElement("div");
+icon.className="icon";
+icon.textContent="📄";
+const h=document.createElement("h3");
+h.textContent=nomLisible(file.name);
+const p=document.createElement("p");
+p.textContent=file.publie?"Fichier disponible":"Publication GitHub Pages en cours...";
+card.append(icon,h,p);
+if(file.publie){
+const link=document.createElement("a");
+link.className="action";
+link.href=file.url;
+link.textContent="Ouvrir →";
+card.appendChild(link);
+}else{
+const pending=document.createElement("span");
+pending.className="pending";
+pending.textContent="⏳ Publication en cours...";
+card.appendChild(pending);
+}
+content.appendChild(card);
+});
+}
+search.addEventListener("input",afficherFichiers);
 </script>
-
 </body>
-
 </html>
